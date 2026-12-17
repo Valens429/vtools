@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vtools — Herramientas gratis, sin registro</title>
+<meta name="description" content="Herramientas web gratuitas y de código abierto: generador de QR, identificador de archivos, llamadas P2P, correo temporal y más. Sin registro, sin anuncios.">
+<link rel="canonical" href="https://vtools.lat/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vtools.lat/">
+<meta property="og:title" content="vtools — Herramientas gratis, sin registro">
+<meta property="og:description" content="Herramientas web gratuitas y de código abierto. Sin registro, sin anuncios.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #18181b;
+    --muted: #63636b;
+    --line: #e7e5e4;
+    --line-strong: #d6d3d1;
+    --accent: #1d4ed8;
+    --radius: 12px;
+    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0c0d;
+      --surface: #141416;
+      --text: #ededef;
+      --muted: #9a9aa3;
+      --line: #26262a;
+      --line-strong: #34343a;
+      --accent: #7aa2ff;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; font-size: 16px; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; font-size: 17px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--text); display: grid; place-items: center; }
+  .brand-mark svg { width: 15px; height: 15px; stroke: var(--bg); }
+  .brand small { font-weight: 450; color: var(--muted); font-size: 14px; }
+  nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; max-width: 640px; }
+  .hero p { margin-top: 14px; color: var(--muted); font-size: 18px; max-width: 560px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: 14px; color: var(--muted); list-style: none; }
+  .facts li { display: flex; align-items: center; gap: 7px; }
+  .facts svg { width: 15px; height: 15px; stroke: var(--text); flex: none; }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0 20px; }
+  .search { position: relative; flex: 1 1 280px; max-width: 360px; }
+  .search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; stroke: var(--muted); pointer-events: none; }
+  .search input { width: 100%; height: 40px; padding: 0 12px 0 36px; font: inherit; font-size: 15px; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .filters { display: flex; gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .filters button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--muted); padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); }
+
+  /* Sections & cards */
+  section.group { padding-bottom: 36px; }
+  .group h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; display: flex; gap: 10px; align-items: baseline; }
+  .group h2 span { text-transform: none; letter-spacing: 0; font-weight: 450; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; list-style: none; }
+  .card { display: flex; flex-direction: column; height: 100%; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .card:hover { border-color: var(--line-strong); box-shadow: 0 6px 20px -12px rgb(0 0 0 / .25); transform: translateY(-1px); }
+  .card-top { display: flex; gap: 14px; align-items: center; }
+  .icon { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; flex: none; overflow: hidden; }
+  .icon img { width: 30px; height: 30px; object-fit: contain; }
+  .card h3 { font-size: 16px; font-weight: 620; letter-spacing: -.005em; }
+  .tag { font-size: 12px; color: var(--muted); }
+  .card p { margin-top: 12px; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .card-foot { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+  .stack { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
+  .go { font-weight: 560; color: var(--accent); white-space: nowrap; }
+  .card:hover .go { text-decoration: underline; text-underline-offset: 3px; }
+  .empty { display: none; padding: 40px 0 60px; color: var(--muted); text-align: center; }
+
+  /* About */
+  .about { border-top: 1px solid var(--line); padding: 48px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .about h3 { font-size: 15px; font-weight: 620; margin-bottom: 6px; }
+  .about p { font-size: 14.5px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13.5px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 560px) {
+    nav { display: none; }
+    .hero { padding: 48px 0 28px; }
+    .search { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="vtools, inicio">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13 7-13"/></svg></span>
+      vtools <small>.lat</small>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#web">Herramientas</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#acerca">Acerca de</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Herramientas útiles, gratis y sin registro.</h1>
+      <p>Utilidades pequeñas que resuelven una cosa y la resuelven bien. Abrís, usás, listo.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin cuentas</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin anuncios</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Código abierto</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>La mayoría funciona en tu navegador</li>
+      </ul>
+    </section>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar herramienta…" autocomplete="off" aria-label="Buscar herramienta">
+      </label>
+      <div class="filters" role="group" aria-label="Filtrar">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="web" aria-pressed="false">Web</button>
+        <button type="button" data-f="app" aria-pressed="false">Descargas</button>
+      </div>
+    </div>
+
+    <section class="group" id="web" data-kind="web">
+      <h2>En el navegador <span id="n-web"></span></h2>
+      <ul class="grid" id="list-web"></ul>
+    </section>
+
+    <section class="group" id="descargas" data-kind="app">
+      <h2>Para descargar <span id="n-app"></span></h2>
+      <ul class="grid" id="list-app"></ul>
+    </section>
+
+    <p class="empty" id="empty">No hay herramientas que coincidan con tu búsqueda.</p>
+
+    <section class="about" id="acerca">
+      <div>
+        <h3>Qué es vtools</h3>
+        <p>Una colección de herramientas gratuitas hechas por Valen. Cada una es un proyecto independiente y de código abierto.</p>
+      </div>
+      <div>
+        <h3>Privacidad</h3>
+        <p>No pedimos cuentas ni guardamos tus archivos. Las herramientas web procesan todo en tu dispositivo, salvo cuando la función lo requiere (por ejemplo, el correo temporal o las llamadas).</p>
+      </div>
+      <div>
+        <h3>¿Algo no funciona?</h3>
+        <p>Reportalo en <a href="https://github.com/Valens429" style="text-decoration:underline;text-underline-offset:3px">GitHub</a> o escribí por <a href="https://discord.gg/Tajpn7ddUV" style="text-decoration:underline;text-underline-offset:3px">Discord</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> vtools.lat</span>
+    <span>Hecho por <a href="https://valens429.site">Valens429</a> · <a href="https://github.com/Valens429">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+const TOOLS = [
+  { kind: "web", name: "QrGen", tag: "Generador de QR", icon: "assets/icons/qr.png", url: "/qrgen/",
+    desc: "Creá códigos QR para enlaces o texto y descargalos en PNG o SVG.", stack: "JavaScript · qrcode.js", keys: "qr codigo code" },
+  { kind: "web", name: "Weita", tag: "Identificador de archivos", icon: "assets/icons/Weita.png", url: "/weita/",
+    desc: "Descubrí la extensión real de un archivo leyendo su contenido, no su nombre.", stack: "JavaScript · JSZip", keys: "extension archivo formato file" },
+  { kind: "web", name: "P2PC", tag: "Llamadas peer-to-peer", icon: "assets/icons/p2pc.png", url: "/P2PC/",
+    desc: "Llamadas de voz y video directas entre navegadores. Compartí un enlace y listo.", stack: "WebRTC · PeerJS · PWA", keys: "llamada video voz call" },
+  { kind: "web", name: "DropMail", tag: "Correo temporal", icon: "assets/icons/dropmail.png", url: "/dropmail/",
+    desc: "Una dirección de email desechable en segundos para registros de un solo uso.", stack: "Cloudflare Workers · Supabase", keys: "email correo mail temporal" },
+  { kind: "web", name: "Api AIC", tag: "Chat con IA", icon: "assets/icons/api-aic.svg", url: "/apiaic/",
+    desc: "Chateá con modelos de IA usando tu propia API key. La clave queda en tu navegador.", stack: "JavaScript", keys: "ia ai chat gpt claude api" },
+  { kind: "app", name: "LyricStudio", tag: "Windows", icon: "assets/icons/lyricstudio.svg", url: "https://lyricstudio.site",
+    desc: "Generá videos con letras sincronizadas a partir de archivos .LRC o .SRT.", stack: "Electron · Three.js · FFmpeg", keys: "video letra lyrics subtitulos" },
+  { kind: "app", name: "Open3DP", tag: "Windows", icon: "assets/icons/open3dp.png", url: "/open3dp/",
+    desc: "Editor de dibujo 2D y 3D, inspirado en el clásico Paint 3D.", stack: "Electron · JavaScript", keys: "paint dibujo 3d" },
+  { kind: "app", name: "Mirage Controller", tag: "Windows", icon: "assets/icons/mirage.png", url: "https://mc.valens429.site",
+    desc: "Dejá que el chat de Twitch controle tu PC con comandos configurables.", stack: "Python · CustomTkinter", keys: "twitch stream chat" },
+  { kind: "app", name: "Game Viewer", tag: "Web · Escritorio", icon: "assets/icons/gameviewer.png", url: "https://gv.valens429.site",
+    desc: "Abrí y explorá juegos de Ren'Py, RPG Maker y GameMaker directamente.", stack: "React · TypeScript · Python", keys: "juegos renpy rpgmaker gamemaker" },
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+function card(t) {
+  const ext = /^https?:/.test(t.url);
+  return `<li data-s="${esc(norm(t.name + " " + t.tag + " " + t.desc + " " + t.keys))}">
+    <a class="card" href="${t.url}"${ext ? ' rel="noopener"' : ""}>
+      <div class="card-top">
+        <span class="icon"><img src="${t.icon}" alt="" loading="lazy" width="30" height="30"></span>
+        <div><h3>${esc(t.name)}</h3><div class="tag">${esc(t.tag)}</div></div>
+      </div>
+      <p>${esc(t.desc)}</p>
+      <div class="card-foot"><span class="stack">${esc(t.stack)}</span><span class="go">${t.kind === "app" ? "Descargar" : "Abrir"} →</span></div>
+    </a></li>`;
+}
+
+for (const k of ["web", "app"]) {
+  document.getElementById("list-" + k).innerHTML = TOOLS.filter(t => t.kind === k).map(card).join("");
+}
+
+const q = document.getElementById("q");
+let filter = "all";
+function apply() {
+  const term = norm(q.value.trim());
+  let total = 0;
+  for (const sec of document.querySelectorAll("section.group")) {
+    const k = sec.dataset.kind;
+    let n = 0;
+    for (const li of sec.querySelectorAll("li")) {
+      const ok = !term || li.dataset.s.includes(term);
+      li.hidden = !ok; if (ok) n++;
+    }
+    sec.hidden = (filter !== "all" && filter !== k) || n === 0;
+    document.getElementById("n-" + k).textContent = n;
+    if (!sec.hidden) total += n;
+  }
+  document.getElementById("empty").style.display = total ? "none" : "block";
+}
+q.addEventListener("input", apply);
+for (const b of document.querySelectorAll(".filters button")) {
+  b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    apply();
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+});
+document.getElementById("y").textContent = new Date().getFullYear();
+apply();
+</script>
+</body>
+</html>
