@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vtools — Herramientas gratis, sin registro</title>
-<meta name="description" content="Herramientas web gratuitas y de código abierto: generador de QR, identificador de archivos, llamadas P2P, correo temporal y más. Sin registro, sin anuncios.">
+<meta name="description" content="Herramientas web gratuitas: generador de QR, identificador de archivos, llamadas P2P, correo temporal y más. Sin registro, sin anuncios.">
 <link rel="canonical" href="https://vtools.lat/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vtools.lat/">
 <meta property="og:title" content="vtools — Herramientas gratis, sin registro">
-<meta property="og:description" content="Herramientas web gratuitas y de código abierto. Sin registro, sin anuncios.">
+<meta property="og:description" content="Herramientas web gratuitas. Sin registro, sin anuncios.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -87,6 +87,8 @@
   .card p { margin-top: 12px; color: var(--muted); font-size: 14.5px; flex: 1; }
   .card-foot { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
   .stack { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
+  .paid { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; vertical-align: 2px; color: #92400e; background: #fef3c7; }
+  @media (prefers-color-scheme: dark) { .paid { color: #fcd34d; background: rgb(252 211 77 / .12); } }
   .go { font-weight: 560; color: var(--accent); white-space: nowrap; }
   .card:hover .go { text-decoration: underline; text-underline-offset: 3px; }
   .empty { display: none; padding: 40px 0 60px; color: var(--muted); text-align: center; }
@@ -133,7 +135,7 @@
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin cuentas</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Sin anuncios</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Código abierto</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Casi todas de código abierto</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>La mayoría funciona en tu navegador</li>
       </ul>
     </section>
@@ -165,7 +167,7 @@
     <section class="about" id="acerca">
       <div>
         <h3>Qué es vtools</h3>
-        <p>Una colección de herramientas gratuitas hechas por Valen. Cada una es un proyecto independiente y de código abierto.</p>
+        <p>Una colección de herramientas hechas por Valen. Cada una es un proyecto independiente; casi todas son gratis y de código abierto. Las que no lo son están marcadas como <em>de pago</em>.</p>
       </div>
       <div>
         <h3>Privacidad</h3>
@@ -198,7 +200,7 @@ const TOOLS = [
     desc: "Una dirección de email desechable en segundos para registros de un solo uso.", stack: "Cloudflare Workers · Supabase", keys: "email correo mail temporal" },
   { kind: "web", name: "Api AIC", tag: "Chat con IA", icon: "assets/icons/api-aic.svg", url: "/apiaic/",
     desc: "Chateá con modelos de IA usando tu propia API key. La clave queda en tu navegador.", stack: "JavaScript", keys: "ia ai chat gpt claude api" },
-  { kind: "app", name: "LyricStudio", tag: "Windows", icon: "assets/icons/lyricstudio.svg", url: "https://lyricstudio.site",
+  { kind: "app", name: "LyricStudio", tag: "Windows", paid: true, icon: "assets/icons/lyricstudio.svg", url: "https://lyricstudio.site",
     desc: "Generá videos con letras sincronizadas a partir de archivos .LRC o .SRT.", stack: "Electron · Three.js · FFmpeg", keys: "video letra lyrics subtitulos" },
   { kind: "app", name: "Open3DP", tag: "Windows", icon: "assets/icons/open3dp.png", url: "/open3dp/",
     desc: "Editor de dibujo 2D y 3D, inspirado en el clásico Paint 3D.", stack: "Electron · JavaScript", keys: "paint dibujo 3d" },
@@ -217,10 +219,10 @@ function card(t) {
     <a class="card" href="${t.url}"${ext ? ' rel="noopener"' : ""}>
       <div class="card-top">
         <span class="icon"><img src="${t.icon}" alt="" loading="lazy" width="30" height="30"></span>
-        <div><h3>${esc(t.name)}</h3><div class="tag">${esc(t.tag)}</div></div>
+        <div><h3>${esc(t.name)}${t.paid ? '<span class="paid">De pago</span>' : ""}</h3><div class="tag">${esc(t.tag)}</div></div>
       </div>
       <p>${esc(t.desc)}</p>
-      <div class="card-foot"><span class="stack">${esc(t.stack)}</span><span class="go">${t.kind === "app" ? "Descargar" : "Abrir"} →</span></div>
+      <div class="card-foot"><span class="stack">${esc(t.stack)}</span><span class="go">${t.paid ? "Ver" : t.kind === "app" ? "Descargar" : "Abrir"} →</span></div>
     </a></li>`;
 }
 
